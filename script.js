@@ -1,7 +1,31 @@
 // Rock🪨 Paper📄 Scissors✂️
-let humanScore = 0;
-let computerScore = 0;
 
+let hmnScore = 0;
+let cmpScore = 0;
+
+const options = document.querySelector(".options");
+
+const equal = "Its EQUAL!"
+const win = "You WIN!"
+const lose = "You LOSE!"
+
+let humanScore = document.querySelector(".humanScores");
+let computerScore = document.querySelector(".computerScores");
+humanScore.textContent = hmnScore;
+computerScore.textContent = cmpScore;
+
+const rounds = document.querySelector(".rounds");
+
+let roundCount = 1;
+
+function reset(){
+    hmnScore = 0;
+    cmpScore = 0;
+    humanScore.textContent = hmnScore;
+    computerScore.textContent = cmpScore;
+    rounds.replaceChildren();
+    roundCount = 1;
+}
 
 function getComputerChoice(choice){
     switch (choice){
@@ -14,48 +38,76 @@ function getComputerChoice(choice){
     }
 }
 
-function getHumanChoice(){
-    let gusses = prompt("choose between: \n(rock🪨)\n(paper📄)\n(scissors✂️)");
-    if (gusses == null){
-        alert("you can`t cancel it!");
-        return getHumanChoice();
-    }else if (gusses.toLowerCase() == "rock" || gusses.toLowerCase() == "paper" || gusses.toLowerCase() == "scissors"){
-        return gusses.toLowerCase();
-    }else{
-        alert("wrong input!");
-        return getHumanChoice();
+function generateResult (rndCount, cmpChoice, hmnChoice, result){
+    const round = document.createElement("div");
+    const level = document.createElement("h3");
+    const info = document.createElement("ul");
+    const infoCpr = document.createElement("li");
+    const rst = document.createElement("li");
+    const infoHmn = document.createElement("li");
+
+    level.textContent = `round ${rndCount}`
+    infoCpr.textContent = `Computer : ${cmpChoice}`
+    infoHmn.textContent = `You : ${hmnChoice}`
+    rst.textContent = result;
+    info.appendChild(infoCpr)
+    info.appendChild(rst)
+    info.appendChild(infoHmn)
+    round.appendChild(level)
+    round.appendChild(info)
+    rounds.appendChild(round)
+    if (result == win){
+        hmnScore ++;
+        humanScore.textContent = hmnScore;
     }
+    else if(result == lose){
+        cmpScore ++;
+        computerScore.textContent = cmpScore;
+    }
+
 }
 
+function playRound(evt, computerChoice){
 
-function playRound(humanChoice, computerChoice){
-    if (humanChoice == computerChoice){
-        console.log(`its equal!\nyour choice: ${humanChoice}\ncomputer choice: ${computerChoice}\nyour scores: ${humanScore}\ncomputer scores: ${computerScore}`);
-    } else if(humanChoice == "paper" && computerChoice == "rock"){
-        humanScore++;
-        console.log(`you win!\nyour choice: ${humanChoice}\ncomputer choice: ${computerChoice}\nyour scores: ${humanScore}\ncomputer scores: ${computerScore}`);
-    } else if(humanChoice == "rock" && computerChoice == "scissors"){
-        humanScore++;
-        console.log(`you win!\nyour choice: ${humanChoice}\ncomputer choice: ${computerChoice}\nyour scores: ${humanScore}\ncomputer scores: ${computerScore}`);
-    } else if(humanChoice == "scissors" && computerChoice == "paper"){
-        humanScore++;
-        console.log(`you win!\nyour choice: ${humanChoice}\ncomputer choice: ${computerChoice}\nyour scores: ${humanScore}\ncomputer scores: ${computerScore}`);
+    if (evt.target.textContent == computerChoice){
+        generateResult(roundCount, computerChoice, evt.target.textContent, equal);
+        roundCount++;
+    } else if(evt.target.textContent == "paper" && computerChoice == "rock"){
+        generateResult(roundCount, computerChoice, evt.target.textContent, win);
+        roundCount++;
+        
+    } else if(evt.target.textContent == "rock" && computerChoice == "scissors"){
+        generateResult(roundCount, computerChoice, evt.target.textContent, win);
+        roundCount++;
+
+    } else if(evt.target.textContent == "scissors" && computerChoice == "paper"){
+        generateResult(roundCount, computerChoice, evt.target.textContent, win);
+        roundCount++;
+
     } else{
-        computerScore++;
-        console.log(`you lose!\nyour choice: ${humanChoice}\ncomputer choice: ${computerChoice}\nyour scores: ${humanScore}\ncomputer scores: ${computerScore}`);
+        generateResult(roundCount, computerChoice, evt.target.textContent, lose);
+        roundCount++;
+
     }   
 }
 
-function playGame(){
-    if (humanScore == 5){
-        alert("you win!!");
-    } else if (computerScore == 5){
-        alert("you lose");
-    }else{
-        playRound(getHumanChoice(), getComputerChoice(Math.floor(Math.random() * 3) + 1));
-        playGame();
+function playGame(event){
+    if (event.target.className == "options"){
+
+    }else {
+        if (hmnScore == 5){
+            alert("you win!!");
+            reset();
+        } else if (cmpScore == 5){
+            alert("you lose");
+            reset();
+        }else{
+            playRound(event, getComputerChoice(Math.floor(Math.random() * 3) + 1));
+        }
     }
 }
 
-playGame();
+options.addEventListener("click", playGame);
+
+
 
