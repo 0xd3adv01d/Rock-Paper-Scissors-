@@ -38,6 +38,17 @@ function getComputerChoice(choice){
     }
 }
 
+
+function winResult(){
+    if (hmnScore == 5){
+        alert("you win!!");
+        reset();
+    } else if (cmpScore == 5){
+        alert("you lose");
+        reset();
+    }
+}
+
 function generateResult (rndCount, cmpChoice, hmnChoice, result){
     const round = document.createElement("div");
     const level = document.createElement("h3");
@@ -72,22 +83,27 @@ function playRound(evt, computerChoice){
     if (evt.target.textContent == computerChoice){
         generateResult(roundCount, computerChoice, evt.target.textContent, equal);
         roundCount++;
+        winResult();
+
     } else if(evt.target.textContent == "paper" && computerChoice == "rock"){
         generateResult(roundCount, computerChoice, evt.target.textContent, win);
         roundCount++;
+        winResult();
         
     } else if(evt.target.textContent == "rock" && computerChoice == "scissors"){
         generateResult(roundCount, computerChoice, evt.target.textContent, win);
         roundCount++;
+        winResult();
 
     } else if(evt.target.textContent == "scissors" && computerChoice == "paper"){
         generateResult(roundCount, computerChoice, evt.target.textContent, win);
         roundCount++;
+        winResult();
 
     } else{
         generateResult(roundCount, computerChoice, evt.target.textContent, lose);
         roundCount++;
-
+        winResult();
     }   
 }
 
@@ -95,15 +111,7 @@ function playGame(event){
     if (event.target.className == "options"){
 
     }else {
-        if (hmnScore == 5){
-            alert("you win!!");
-            reset();
-        } else if (cmpScore == 5){
-            alert("you lose");
-            reset();
-        }else{
-            playRound(event, getComputerChoice(Math.floor(Math.random() * 3) + 1));
-        }
+        playRound(event, getComputerChoice(Math.floor(Math.random() * 3) + 1));
     }
 }
 
